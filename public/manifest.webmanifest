@@ -1,0 +1,13 @@
+{
+  "name": "English Learning Hub",
+  "short_name": "Learning Hub",
+  "description": "English for your actual life.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F0E8",
+  "theme_color": "#20243A",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
