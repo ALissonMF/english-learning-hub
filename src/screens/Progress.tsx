@@ -84,7 +84,7 @@ export function MyProgress() {
             <Meter stage={c.stage} />
             <div className="row between">
               <span className="t-label c-lilac">{c.stage}</span>
-              <span className="t-caption c-subtle">Atualizado: Module 2</span>
+              <span className="t-caption c-subtle">Atualizado: Módulo 2</span>
             </div>
           </Link>
         ))}
@@ -149,7 +149,7 @@ export function CompetencyDetail() {
             <span className="stack grow">
               <span className="t-label c-white">Feedback da professora</span>
               <span className="t-caption" style={{ color: 'var(--color-on-dark-muted)' }}>
-                Prof. {teacher.name} · após Module 2
+                Prof. {teacher.name} · após Módulo 2
               </span>
             </span>
           </div>
@@ -205,7 +205,7 @@ export function Achievements() {
             {unlocked} de {achievements.length} conquistadas
           </h2>
           <Progress value={unlocked / achievements.length} variant="dark" />
-          <p className="t-small c-on-dark">Próxima: Problem Solver — concluir o Module 3 · Travel & Problem Solving.</p>
+          <p className="t-small c-on-dark">Próxima: Problem Solver — concluir o módulo 3, Travel &amp; Problem Solving.</p>
         </section>
 
         <div className="ach-grid">
@@ -246,8 +246,8 @@ export function Achievements() {
 
         <section className="stack g10">
           <SectionHead title="Relatórios individuais" />
-          {reports.map((r) => (
-            <ListItem key={r.title} title={r.title} subtitle={r.subtitle} icon={FileText} type="external" href="#" />
+          {reports.map((r, i) => (
+            <ListItem key={r.title} title={r.title} subtitle={r.subtitle} icon={FileText} {...(i === 0 ? { to: '/relatorio' } : { type: 'external' as const, href: '#' })} />
           ))}
         </section>
         <p className="t-caption c-subtle">Conquistas, datas e documentos demonstrativos (fictícios).</p>

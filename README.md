@@ -6,7 +6,9 @@ Aplicativo do aluno da **professora Alessandra**: aulas particulares de inglês 
 
 - **Design (Figma):** https://www.figma.com/design/H65jjHbXnq8xPwL3HGbW7i — briefing, user flow, arquitetura de informação, wireframes, Design System, telas de alta fidelidade e protótipo
 - **Stack:** React 18 + TypeScript + Vite · React Router (HashRouter) · lucide-react
-- **Status:** `v0.1` — front-end navegável com **dados demonstrativos (fictícios)**, ainda sem backend
+- **App no ar:** https://alissonferreira.store/app/
+- **Estudo de caso:** https://alissonferreira.store/english-hub/
+- **Status:** `v0.2` — ciclo semanal de estudo (preparar, aula, praticar, revisar) e identidade prof.4leh. **Dados demonstrativos (fictícios)**, ainda sem backend: as respostas do aluno ficam só no aparelho dele
 
 ---
 
@@ -26,6 +28,8 @@ Abra o endereço exibido no terminal (normalmente http://localhost:5173).
 | `npm run dev` | Servidor de desenvolvimento com recarregamento automático |
 | `npm run build` | Checagem de tipos + build de produção em `dist/` |
 | `npm run preview` | Serve o build de produção localmente |
+| `npm run build:demo` | Versão para embutir em outra página, em `dist-demo/` |
+| `npm test` | Confere a regra da revisão espaçada |
 
 **Login de demonstração:** qualquer e-mail válido e uma senha com 8 ou mais caracteres.
 
@@ -39,7 +43,7 @@ O repositório já traz o workflow `.github/workflows/deploy.yml`.
    ```bash
    git init
    git add .
-   git commit -m "feat: English Learning Hub v0.1"
+   git commit -m "feat: English Learning Hub v0.2"
    git branch -M main
    git remote add origin https://github.com/<usuario>/english-learning-hub.git
    git push -u origin main
@@ -62,9 +66,15 @@ Funciona também em Vercel, Netlify ou Cloudflare Pages: comando de build `npm r
 └─ src/
    ├─ components/ui.tsx           # componentes do Design System
    ├─ data/demo.ts                # ⚠ dados demonstrativos — trocar por dados reais
-   ├─ screens/                    # as 15 telas do app
+   ├─ data/learning.ts            # ⚠ frases, práticas e retornos demonstrativos
+   ├─ data/review.ts              # regra da revisão espaçada
+   ├─ data/store.ts               # estado salvo no aparelho (localStorage)
+   ├─ screens/                    # telas do app
    │  ├─ Auth.tsx                 # Splash, Boas-vindas, Login, Recuperar senha
-   │  ├─ Home.tsx
+   │  ├─ Onboarding.tsx           # Primeiros passos, Plano pronto
+   │  ├─ Home.tsx                 # Hoje: próximo passo + ciclo da semana
+   │  ├─ Learn.tsx                # Preparar, Praticar, Revisar, Retorno, Resumo da aula, Caderno, Eu consigo
+   │  ├─ Support.tsx              # Remarcar, Relatório, Ajuda
    │  ├─ Journey.tsx              # Minha Jornada, Módulo, Conteúdo da semana
    │  ├─ Materials.tsx
    │  ├─ Classes.tsx              # Minhas Aulas (calendário, reposições, histórico)
@@ -80,7 +90,12 @@ Funciona também em Vercel, Netlify ou Cloudflare Pages: comando de build `npm r
 |---|---|
 | `#/` | Splash (vai para Boas-vindas após 1,6 s) |
 | `#/boas-vindas` · `#/login` · `#/recuperar-senha` | Autenticação |
-| `#/app` | Home |
+| `#/primeiros-passos/1` a `/3` → `#/plano` | Primeiros passos → Plano pronto |
+| `#/app` | Hoje |
+| `#/preparar` · `#/praticar` · `#/revisao` | Passos da semana |
+| `#/aula` · `#/retorno` | Resumo da aula · Retorno da professora |
+| `#/caderno` · `#/eu-consigo` | Caderno de frases · Autoavaliação |
+| `#/aulas/remarcar` · `#/relatorio` · `#/ajuda` | Apoio |
 | `#/jornada` → `#/jornada/modulo/3` → `#/jornada/modulo/3/semana/2` | Jornada → Módulo → Semana |
 | `#/materiais` | Materiais de estudo |
 | `#/aulas` | Minhas Aulas |
@@ -92,7 +107,8 @@ Funciona também em Vercel, Netlify ou Cloudflare Pages: comando de build `npm r
 
 ## Antes de usar com alunos reais
 
-- [ ] Trocar os títulos e objetivos dos módulos em `src/data/demo.ts` pela estrutura curricular real da professora
+- [ ] Trocar os módulos de exemplo em `src/data/demo.ts` e as frases e regras de exemplo em `src/data/learning.ts` pelo conteúdo real do curso
+- [ ] Definir consentimento e prazo de guarda antes de gravar a voz dos alunos (LGPD)
 - [ ] Trocar os links `#` (Google Meet, Google Drive, Yellowfox Student Portal) pelos links reais
 - [ ] Implementar backend e autenticação de verdade (ver [docs/roadmap.md](docs/roadmap.md)). **Hoje o login é apenas demonstrativo.**
 - [ ] Retirar os selos "Dado fictício" quando os dados forem reais

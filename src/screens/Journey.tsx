@@ -93,7 +93,7 @@ export function Journey() {
                 style={st !== 'current' ? { boxShadow: 'none' } : undefined}
               >
                 <div className="row between">
-                  <span className={`t-overline ${st === 'next' ? 'c-subtle' : 'c-lilac'}`}>Module {m.number} · 4 semanas</span>
+                  <span className={`t-overline ${st === 'next' ? 'c-subtle' : 'c-lilac'}`}>Módulo {m.number} · 4 semanas</span>
                   {st === 'done' && <Badge tone="success">Concluído</Badge>}
                   {st === 'current' && <Badge>Semana {student.currentWeek} de 4</Badge>}
                 </div>
@@ -156,7 +156,7 @@ export function ModuleDetail() {
   const m = currentModule
   return (
     <Screen nav flush>
-      <TopBarBack title={`Module ${m.number}`} to="/jornada" />
+      <TopBarBack title={`Módulo ${m.number}`} to="/jornada" />
       <div className="stack g24 pad">
         <div className="stack g8">
           <span className="t-overline c-lilac">Intermediate B1 · Módulo {m.number} de 6</span>
@@ -236,6 +236,8 @@ export function ModuleDetail() {
           })}
         </section>
 
+        <ListItem title="Eu consigo" subtitle="Marque o que você já faz neste módulo" icon={Check} to="/eu-consigo" />
+
         <section className="card card--gold g8">
           <span className="row g8 t-overline c-gold-deep">
             <Flag size={18} /> Resultado prático
@@ -256,7 +258,7 @@ export function WeekDetail() {
       <div className="stack g24 pad">
         <div className="stack g8">
           <span className="t-overline c-lilac">
-            Module {w.module} · Semana {w.week} de 4
+            Módulo {w.module} · Semana {w.week} de 4
           </span>
           <h2 className="t-h1">{w.title}</h2>
           <span className="row g8 t-small c-muted">
@@ -325,7 +327,7 @@ export function WeekDetail() {
 
         <section className="stack g12">
           <SectionHead title="Tarefa para continuidade" />
-          <ListItem title={pendingActivities[0].title} subtitle={pendingActivities[0].subtitle} icon={ICONS.pen} />
+          <ListItem title={pendingActivities[0].title} subtitle={pendingActivities[0].subtitle} icon={ICONS.pen} to="/praticar" />
         </section>
       </div>
     </Screen>

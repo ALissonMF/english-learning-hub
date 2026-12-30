@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { STAGES, type Stage } from '../data/demo'
+import alessandra from '../assets/alessandra.webp'
 
 /* ---------- Icons used by data ---------- */
 export const ICONS: Record<string, LucideIcon> = {
@@ -85,19 +86,27 @@ const NAV = [
   { to: '/perfil', label: 'Perfil', icon: User },
 ]
 
-/** Telas de 2º nível (Progresso, Conquistas) pertencem à aba Jornada. */
-const JOURNEY_PREFIXES = ['/jornada', '/progresso', '/conquistas']
+/** Telas de 2º nível e a aba a que pertencem. */
+const PARENT: Record<string, string> = {
+  '/progresso': '/jornada',
+  '/conquistas': '/jornada',
+  '/eu-consigo': '/jornada',
+  '/relatorio': '/jornada',
+  '/aula': '/aulas',
+  '/caderno': '/materiais',
+  '/ajuda': '/perfil',
+}
 
 export function BottomNav() {
   const { pathname } = useLocation()
-  const inJourney = JOURNEY_PREFIXES.some((p) => pathname.startsWith(p))
+  const parent = PARENT['/' + pathname.split('/')[1]]
   return (
     <nav className="bottom-nav" aria-label="Navegação principal">
       {NAV.map(({ to, label, icon: Icon }) => (
         <NavLink
           key={to}
           to={to}
-          className={({ isActive }) => (isActive || (to === '/jornada' && inJourney) ? 'active' : '')}
+          className={({ isActive }) => (isActive || to === parent ? 'active' : '')}
         >
           <span className="pill">
             <Icon size={22} strokeWidth={1.75} />
@@ -241,12 +250,12 @@ export function ListItem({
         <span className="t-label">{title}</span>
         <span className="t-small c-muted">{subtitle}</span>
       </span>
-      <Trailing
+      {(to || href || type !== 'default') && <Trailing
         size={20}
         strokeWidth={1.75}
         color={type === 'external' ? 'var(--color-lilac)' : 'var(--color-subtle)'}
         aria-hidden
-      />
+      />}
     </>
   )
   const cls = `list-item ${type === 'locked' ? 'list-item--locked' : ''}`
@@ -325,6 +334,46 @@ export function Logo({ dark = false, size = 40 }: { dark?: boolean; size?: numbe
         EL
       </span>
       {size <= 60 && <span className="t-h3" style={{ color: dark ? '#fff' : 'var(--color-navy)' }}>English Learning Hub</span>}
+    </span>
+  )
+}
+
+/* ---------- v0.2 ---------- */
+/** Recado da professora: a foto e a voz dela aparecem sempre no mesmo formato. */
+export function TeacherNote({ children, meta }: { children: ReactNode; meta?: string }) {
+  return (
+    <figure className="note">
+      <img src={alessandra} alt="" width={44} height={44} />
+      <div className="stack g4 grow">
+        <figcaption className="t-caption c-muted">{meta ?? 'Prof. Alessandra'}</figcaption>
+        <blockquote className="t-body">{children}</blockquote>
+      </div>
+    </figure>
+  )
+}
+
+export function Choice({ title, detail, checked, onSelect }: { title: string; detail: string; checked: boolean; onSelect: () => void }) {
+  return (
+    <button className="choice" role="radio" aria-checked={checked} onClick={onSelect}>
+      <span className="stack grow">
+        <span className="t-label">{title}</span>
+        <span className="t-small c-muted">{detail}</span>
+      </span>
+      <span className="choice__mark">{checked && <Check size={16} strokeWidth={2.5} />}</span>
+    </button>
+  )
+}
+
+export const CAN_DO_LABELS = ['Ainda não', 'Com ajuda', 'Já consigo']
+
+export const TEACHER_LABELS = ['ainda não', 'com ajuda', 'já consegue']
+
+export function CanDoMeter({ level }: { level: number }) {
+  return (
+    <span className="cando" role="img" aria-label={CAN_DO_LABELS[level]}>
+      {[0, 1, 2].map((i) => (
+        <i key={i} className={i <= level ? 'on' : ''} />
+      ))}
     </span>
   )
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Info, Lock, Mail } from 'lucide-react'
 import { FeedbackState, Logo, Progress, Screen, TopBarBack } from '../components/ui'
 import { student, teacher } from '../data/demo'
+import { useSaved } from '../data/store'
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 
@@ -66,9 +67,10 @@ export function Welcome() {
 }
 
 export function Login() {
+  const { goal } = useSaved()
   const navigate = useNavigate()
   const [email, setEmail] = useState(student.email)
-  const [password, setPassword] = useState('')
+  const [password, setPassword] = useState(import.meta.env.MODE === 'demo' ? 'demonstracao' : '')
   const [touched, setTouched] = useState(false)
   const emailError = touched && !isEmail(email)
   const passError = touched && password.length < 8
@@ -77,7 +79,7 @@ export function Login() {
     e.preventDefault()
     setTouched(true)
     // Demonstração: sem backend. Qualquer e-mail válido + senha com 8+ caracteres entra.
-    if (isEmail(email) && password.length >= 8) navigate('/app')
+    if (isEmail(email) && password.length >= 8) navigate(goal ? '/app' : '/primeiros-passos/1')
   }
 
   return (

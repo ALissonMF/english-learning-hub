@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Clock, RefreshCw } from 'lucide-react'
 import { Badge, DemoBadge, ICONS, ListItem, Screen, SectionHead, TextLink, TopBarLarge } from '../components/ui'
 import { calendar, classHistory, externalLinks, nextClass, teacher } from '../data/demo'
@@ -88,6 +89,9 @@ export function Classes() {
             <a className="btn btn--primary" href={externalLinks.googleMeet} target="_blank" rel="noreferrer">
               Entrar no Google Meet
             </a>
+            <Link className="btn btn--tertiary" to="/aulas/remarcar">
+              Remarcar esta aula
+            </Link>
             <p className="t-caption c-muted center">Link externo · liberado 10 min antes do início.</p>
           </section>
         ) : (
@@ -120,8 +124,7 @@ export function Classes() {
               title={h.title}
               subtitle={h.subtitle}
               icon={ICONS[h.icon]}
-              type={h.recording ? 'external' : 'default'}
-              href={h.recording}
+              {...(h.id === 'h2' ? { to: '/aula' } : { type: h.recording ? ('external' as const) : ('default' as const), href: h.recording })}
             />
           ))}
         </section>

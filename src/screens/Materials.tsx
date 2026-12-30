@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronDown, ExternalLink, Folder, Layers, Link2, Search } from 'lucide-react'
+import { ChevronDown, ExternalLink, Folder, Layers, Link2, NotebookPen, Search } from 'lucide-react'
 import { FeedbackState, ICONS, ListItem, Screen, SectionHead, Tile, TopBarLarge } from '../components/ui'
 import { externalLinks, materials, type Material } from '../data/demo'
 
@@ -48,7 +48,7 @@ export function Materials() {
           <Tile icon={Layers} />
           <span className="list-item__text">
             <span className="t-overline c-subtle">Módulo</span>
-            <span className="t-label">Module 3 · Travel & Problem Solving</span>
+            <span className="t-label">Módulo 3 · Travel &amp; Problem Solving</span>
           </span>
           <ChevronDown size={20} />
         </div>
@@ -94,6 +94,7 @@ export function Materials() {
           </span>
         </section>
 
+        <ListItem title="Meu caderno" subtitle="As frases das suas aulas, com revisão" icon={NotebookPen} to="/caderno" />
         <ListItem
           title="Pasta do curso no Google Drive"
           subtitle="Todos os arquivos organizados por módulo"

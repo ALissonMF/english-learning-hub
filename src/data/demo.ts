@@ -3,8 +3,8 @@
  *
  * Tudo neste arquivo é exemplo: aluna, datas, feedbacks, indicadores e títulos de módulos.
  * A estrutura (3 níveis × 6 módulos × 4 semanas, 5 competências, VARK, 5 etapas do encontro)
- * segue a metodologia da professora Alessandra. Os títulos e objetivos dos módulos
- * devem ser validados e substituídos pela professora.
+ * segue a metodologia da professora Alessandra. Os títulos dos módulos vêm da estrutura
+ * curricular oficial dela; os temas das semanas são exemplos.
  *
  * Na próxima fase este arquivo é trocado por um banco de dados (ver docs/roadmap.md).
  */
@@ -117,7 +117,7 @@ export const currentModule = {
   number: 3,
   title: 'Travel & Problem Solving',
   description:
-    'Lidar com situações reais de viagem — aeroporto, hotel e imprevistos — com segurança e cordialidade.',
+    'Explicar um problema, pedir esclarecimento e negociar uma solução em inglês, com calma e educação.',
   objectives: [
     'Fazer check-in e resolver problemas em hotéis e aeroportos',
     'Fazer pedidos e reclamações de forma educada',
@@ -180,6 +180,9 @@ export const externalLinks = {
   googleMeet: '#',
   driveFolder: '#',
   yellowfox: '#',
+  whatsapp: '#',
+  studentGroup: '#',
+  contract: '#',
 }
 
 export const pendingActivities = [
@@ -193,7 +196,7 @@ export const nextClass = {
   dateLabel: 'Qui, 12 nov',
   time: '19:00 – 19:55',
   topic: 'Solving problems at the hotel',
-  context: 'Module 3 · Semana 2 · com a Prof. Alessandra',
+  context: 'Módulo 3 · Semana 2 · com a Prof. Alessandra',
   relative: 'Amanhã',
 }
 
@@ -210,7 +213,7 @@ export const calendar = {
 
 export const classHistory = [
   { id: 'h1', title: 'Sáb, 7 nov · Reposição', subtitle: 'Telling Stories review · gravação ↗', icon: 'video' as const, recording: '#' },
-  { id: 'h2', title: 'Qui, 5 nov · Week 1 — At the airport', subtitle: '55 min · gravação disponível ↗', icon: 'video' as const, recording: '#' },
+  { id: 'h2', title: 'Qui, 5 nov · Week 1 — At the airport', subtitle: 'Resumo, gravação e frases', icon: 'video' as const, recording: '#' },
   { id: 'h3', title: 'Qui, 29 out · Desmarcada', subtitle: 'Reposta em 7 nov', icon: 'refresh' as const },
 ]
 
@@ -229,9 +232,9 @@ export interface Competency {
 
 const hist = (s: Stage, m1: Stage, m2: Stage) => [
   { label: 'Starter', month: 'ago', stage: s },
-  { label: 'Module 1', month: 'set', stage: m1 },
-  { label: 'Module 2', month: 'out', stage: m2 },
-  { label: 'Module 3', month: 'em curso', stage: null },
+  { label: 'Módulo 1', month: 'set', stage: m1 },
+  { label: 'Módulo 2', month: 'out', stage: m2 },
+  { label: 'Módulo 3', month: 'em curso', stage: null },
 ]
 
 export const competencies: Competency[] = [
@@ -240,20 +243,20 @@ export const competencies: Competency[] = [
     name: 'Speaking',
     description: 'Comunicar-se oralmente com fluência e clareza.',
     stage: 'Consolidando',
-    updated: 'Module 2 · out 2026',
+    updated: 'Módulo 2 · out 2026',
     history: hist('Em desenvolvimento', 'Em desenvolvimento', 'Consolidando'),
     feedback:
       'Você já sustenta conversas sobre experiências passadas com naturalidade. Em situações inesperadas ainda pausa para buscar palavras — vamos treinar estratégias de reformulação.',
     strengths: ['Narrativas com sequência clara', 'Pronúncia segura do vocabulário de viagem', 'Disposição para arriscar em role-plays'],
     toDevelop: ['Reformular quando faltar uma palavra', 'Conectores de contraste: however, although', 'Entonação em perguntas indiretas'],
-    nextFocus: 'Foco no Module 3: role-plays de resolução de problemas.',
+    nextFocus: 'Foco no Módulo 3: role-plays de resolução de problemas.',
   },
   {
     id: 'listening',
     name: 'Listening',
     description: 'Compreender falas em diferentes contextos e sotaques.',
     stage: 'Em desenvolvimento',
-    updated: 'Module 2 · out 2026',
+    updated: 'Módulo 2 · out 2026',
     history: hist('Inicial', 'Em desenvolvimento', 'Em desenvolvimento'),
     feedback: 'Boa compreensão de diálogos lentos. Anúncios rápidos ainda pedem repetição — vamos praticar com áudios reais de aeroporto.',
     strengths: ['Entende a ideia geral de diálogos', 'Usa contexto para deduzir palavras'],
@@ -265,7 +268,7 @@ export const competencies: Competency[] = [
     name: 'Reading',
     description: 'Entender textos do cotidiano e do seu interesse.',
     stage: 'Consolidando',
-    updated: 'Module 2 · out 2026',
+    updated: 'Módulo 2 · out 2026',
     history: hist('Em desenvolvimento', 'Consolidando', 'Consolidando'),
     feedback: 'Lê e-mails e textos curtos com autonomia. Próximo passo: textos mais longos sobre temas de trabalho.',
     strengths: ['Leitura de e-mails e mensagens', 'Identifica informações específicas'],
@@ -277,7 +280,7 @@ export const competencies: Competency[] = [
     name: 'Writing',
     description: 'Produzir mensagens e textos com clareza e adequação.',
     stage: 'Em desenvolvimento',
-    updated: 'Module 2 · out 2026',
+    updated: 'Módulo 2 · out 2026',
     history: hist('Inicial', 'Em desenvolvimento', 'Em desenvolvimento'),
     feedback: 'Mensagens claras e objetivas. Vamos trabalhar o tom formal e a organização em parágrafos.',
     strengths: ['Frases claras e diretas', 'Bom uso de vocabulário recente'],
@@ -289,7 +292,7 @@ export const competencies: Competency[] = [
     name: 'Use of Language',
     description: 'Usar gramática e vocabulário em contexto.',
     stage: 'Em desenvolvimento',
-    updated: 'Module 2 · out 2026',
+    updated: 'Módulo 2 · out 2026',
     history: hist('Inicial', 'Em desenvolvimento', 'Em desenvolvimento'),
     feedback: 'Domina o passado simples em narrativas. Vamos consolidar pedidos educados com could/would.',
     strengths: ['Past simple em narrativas', 'Perguntas diretas'],
@@ -309,8 +312,8 @@ export const achievements: { name: string; status: AchievementStatus }[] = [
 ]
 
 export const milestones = [
-  { title: 'Module 2 concluído · Telling Stories', subtitle: 'out 2026 · desbloqueou Storyteller' },
-  { title: 'Module 1 concluído · Work & Study Life', subtitle: 'set 2026' },
+  { title: 'Módulo 2 concluído · Telling Stories', subtitle: 'out 2026' },
+  { title: 'Módulo 1 concluído · Work & Study Life', subtitle: 'set 2026 · desbloqueou Storyteller' },
   { title: 'Nível Starter · A0/A1 finalizado', subtitle: 'ago 2026 · Level Completed (Starter)' },
 ]
 
@@ -320,12 +323,12 @@ export const certificates = [
 ]
 
 export const reports = [
-  { title: 'Relatório de desenvolvimento · Module 2', subtitle: 'out 2026 · PDF' },
-  { title: 'Relatório de desenvolvimento · Module 1', subtitle: 'set 2026 · PDF' },
+  { title: 'Relatório de desenvolvimento · Módulo 2', subtitle: 'out 2026 · PDF' },
+  { title: 'Relatório de desenvolvimento · Módulo 1', subtitle: 'set 2026 · PDF' },
 ]
 
 export const journeyHistory = [
-  { title: 'Module 2 · Telling Stories', subtitle: 'Concluído em out 2026', icon: 'check' as const },
-  { title: 'Module 1 · Work & Study Life', subtitle: 'Concluído em set 2026', icon: 'check' as const },
+  { title: 'Módulo 2 · Telling Stories', subtitle: 'Concluído em out 2026', icon: 'check' as const },
+  { title: 'Módulo 1 · Work & Study Life', subtitle: 'Concluído em set 2026', icon: 'check' as const },
   { title: 'Starter · A0/A1 finalizado', subtitle: 'Certificado emitido · ago 2026', icon: 'certificate' as const },
 ]

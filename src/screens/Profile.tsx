@@ -80,7 +80,7 @@ export function Profile() {
         <div className="stack g10">
           <ListItem title="Dados pessoais" subtitle="Nome, e-mail e telefone" icon={User} />
           <ListItem title="Configurações" subtitle="Notificações, idioma e acessibilidade" icon={SlidersHorizontal} />
-          <ListItem title="Suporte" subtitle="Falar com a professora · dúvidas frequentes" icon={CircleHelp} />
+          <ListItem title="Suporte" subtitle="Falar com a professora · combinados do curso" icon={CircleHelp} to="/ajuda" />
         </div>
 
         <Link to="/login" className="btn btn--tertiary" style={{ color: 'var(--color-error)' }}>

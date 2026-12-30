@@ -1,28 +1,31 @@
 /*
  * Design tokens — espelham as variáveis do Figma (coleções "Color" e "Spacing & Radius")
  * e os estilos de texto/efeito do Design System do English Learning Hub.
+ *
+ * v0.2: valores da identidade prof.4leh. Os nomes foram mantidos para não quebrar nada:
+ * navy = ameixa · lilac = terracota · gold = rosa · gold-soft = sálvia · gold-deep = oliva.
  */
 :root {
   /* Color */
-  --color-navy: #20243a;
-  --color-navy2: #343a5a;
-  --color-muted: #5f6275;
-  --color-subtle: #8a8c99;
-  --color-line: #e4ded2;
-  --color-bg: #f4f0e8;
-  --color-surface: #ffffff;
-  --color-surface2: #fbf9f5;
-  --color-lilac: #76618e;
-  --color-lilac-soft: #ece7f1;
-  --color-gold: #d9b968;
-  --color-gold-soft: #f6eeda;
-  --color-gold-deep: #7a5f1e;
-  --color-success: #3e7b5a;
-  --color-success-soft: #e2efe7;
-  --color-error: #b0473f;
-  --color-error-soft: #f7e3e1;
-  --color-on-dark: #c9cbd6;
-  --color-on-dark-muted: #b9bbc8;
+  --color-navy: #3f3048;
+  --color-navy2: #574463;
+  --color-muted: #65566b;
+  --color-subtle: #76687a;
+  --color-line: #ddd8c0;
+  --color-bg: #f1eedb;
+  --color-surface: #fffef8;
+  --color-surface2: #f8f5e8;
+  --color-lilac: #a24f41;
+  --color-lilac-soft: #f8e6e0;
+  --color-gold: #e7b8b5;
+  --color-gold-soft: #e8e7d3;
+  --color-gold-deep: #4f5639;
+  --color-success: #566040;
+  --color-success-soft: #e1e5cf;
+  --color-error: #9e2b25;
+  --color-error-soft: #f6deda;
+  --color-on-dark: #ddd3df;
+  --color-on-dark-muted: #c9bccd;
 
   /* Spacing (escala de 4 pt) */
   --space-4: 4px;
@@ -43,13 +46,13 @@
   --radius-full: 999px;
 
   /* Elevation */
-  --elevation-1: 0 1px 2px rgba(32, 36, 58, 0.05), 0 4px 12px rgba(32, 36, 58, 0.05);
-  --elevation-2: 0 2px 6px rgba(32, 36, 58, 0.06), 0 10px 24px rgba(32, 36, 58, 0.08);
-  --elevation-3: 0 4px 10px rgba(32, 36, 58, 0.08), 0 20px 48px rgba(32, 36, 58, 0.16);
+  --elevation-1: 0 1px 2px rgba(63, 48, 72, 0.05), 0 4px 12px rgba(63, 48, 72, 0.05);
+  --elevation-2: 0 2px 6px rgba(63, 48, 72, 0.06), 0 10px 24px rgba(63, 48, 72, 0.08);
+  --elevation-3: 0 4px 10px rgba(63, 48, 72, 0.08), 0 20px 48px rgba(63, 48, 72, 0.16);
 
   /* Typography */
-  --font-heading: 'Manrope', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
 
   /* Layout */
   --app-width: 390px;

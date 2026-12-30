@@ -6,27 +6,32 @@ A fonte de verdade é o Figma (página **04–05 · Wireframes & Design System**
 
 | Token | Hex | Uso |
 |---|---|---|
-| `--color-navy` | `#20243A` | Texto principal, botão primário, superfícies de destaque |
-| `--color-bg` | `#F4F0E8` | Fundo do app (off-white) |
-| `--color-lilac` | `#76618E` | Destaques, links, estado ativo |
-| `--color-gold` | `#D9B968` | Conquistas e marcos (decorativo) |
-| `--color-surface` | `#FFFFFF` | Cards e campos |
-| `--color-line` | `#E4DED2` | Bordas e divisores |
-| `--color-muted` / `--color-subtle` | `#5F6275` / `#8A8C99` | Texto secundário / terciário |
-| `--color-success` / `--color-error` | `#3E7B5A` / `#B0473F` | Estados |
+| `--color-navy` (ameixa) | `#3F3048` | Texto principal, botão primário, superfícies de destaque |
+| `--color-bg` (creme) | `#F1EEDB` | Fundo do app |
+| `--color-lilac` (terracota) | `#A24F41` | Destaques, links, estado ativo |
+| `--color-lilac-soft` | `#F8E6E0` | Fundo de item ativo e escolha feita |
+| `--color-gold` (rosa) | `#E7B8B5` | Botão sobre ameixa, detalhes |
+| `--color-gold-soft` (sálvia) | `#E8E7D3` | Recado da professora |
+| `--color-gold-deep` (oliva) | `#4F5639` | Texto sobre sálvia, conquistas |
+| `--color-surface` | `#FFFEF8` | Cards e campos |
+| `--color-line` | `#DDD8C0` | Bordas e divisores |
+| `--color-muted` / `--color-subtle` | `#65566B` / `#76687A` | Texto secundário / terciário |
+| `--color-success` / `--color-error` | `#566040` / `#9E2B25` | Estados |
 
-**Contraste (WCAG 2.2):** azul sobre off-white 13.4:1 · lilás sobre off-white 4.8:1 · branco sobre azul 15.8:1 · dourado sobre azul 8.1:1. **Dourado sobre off-white tem 1.7:1, então nunca leva texto.**
+Os nomes dos tokens vieram da v0.1 e foram mantidos; só os valores mudaram.
+
+**Contraste (WCAG 2.2):** ameixa sobre creme 10.4:1 · terracota sobre creme 4.8:1 · branco sobre ameixa 12.0:1 · rosa sobre ameixa 6.9:1. **Rosa sobre creme tem 1.5:1, então nunca leva texto.**
 
 ## Tipografia
 
 | Estilo | Fonte | Tamanho / altura |
 |---|---|---|
-| Display | Manrope ExtraBold | 32 / 38 |
-| H1 · H2 · H3 | Manrope Bold / SemiBold | 26/32 · 20/26 · 17/22 |
-| Body Large · Body | Inter Regular | 16/24 · 14/20 |
-| Label | Inter Semi Bold | 14/20 |
-| Small · Caption | Inter Regular / Medium | 13/18 · 12/16 |
-| Overline | Inter Semi Bold, caixa alta, +8% | 11/14 |
+| Display | Fraunces SemiBold | 32 / 38 |
+| H1 · H2 · H3 | Fraunces SemiBold (H3: DM Sans) | 26/32 · 20/26 · 17/22 |
+| Body Large · Body | DM Sans Regular | 16/24 · 14/20 |
+| Label | DM Sans Semi Bold | 14/20 |
+| Small · Caption | DM Sans Regular / Medium | 13/18 · 12/16 |
+| Overline | DM Sans Semi Bold, caixa alta, +8% | 11/14 |
 
 ## Espaçamento, raios, elevação
 
@@ -41,3 +46,5 @@ Mobile 390 × 844 · 4 colunas · margem 24 · gutter 16 · navegação inferior
 ## Componentes
 
 `Button` (primary, secondary, tertiary) · `Field` · `Badge` (neutral, lilac, gold, success, error) · `DemoBadge` · `Chip` · `Progress` · `Meter` (4 etapas) · `ListItem` (default, external, locked) · `Card` · `TopBarLarge` / `TopBarBack` · `BottomNav` · dia do calendário · `Avatar` · medalha de conquista · `FeedbackState` (loading, empty, error, success).
+
+Novos na v0.2: `TeacherNote` (recado da professora) · `Choice` (opção única) · `CanDoMeter` (não, com ajuda, sim).
