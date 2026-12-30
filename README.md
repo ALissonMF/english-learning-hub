@@ -49,7 +49,7 @@ O repositório já traz o workflow `.github/workflows/deploy.yml`.
    git push -u origin main
    ```
 2. No GitHub, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
-3. A cada push na `main`, o site é publicado em `https://<usuario>.github.io/english-learning-hub/`.
+3. Em **Actions → Deploy to GitHub Pages**, clique em **Run workflow**. O site é publicado em `https://<usuario>.github.io/english-learning-hub/`.
 
 Funciona também em Vercel, Netlify ou Cloudflare Pages: comando de build `npm run build`, pasta de saída `dist`.
 
@@ -60,7 +60,7 @@ Funciona também em Vercel, Netlify ou Cloudflare Pages: comando de build `npm r
 ## Estrutura
 
 ```
-├─ .github/workflows/deploy.yml   # deploy automático no GitHub Pages
+├─ .github/workflows/deploy.yml   # deploy manual no GitHub Pages
 ├─ docs/                          # documentação de produto e design
 ├─ public/                        # ícone e manifest (PWA)
 └─ src/
